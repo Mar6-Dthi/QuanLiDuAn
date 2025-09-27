@@ -1,0 +1,380 @@
+/* src/styles/Home.css — Theme giống KiotViet */
+
+/* ===============================
+   VARIABLES
+=============================== */
+:root {
+  --blue: #2aa1d8;
+  --blue-dark: #238ab9;
+  --green: #4caf50;
+  --bg: #f5f7fa;
+  --line: #e6e9ef;
+  --text: #22303d;
+  --muted: #6b7a90;
+  --white: #fff;
+  --red: #e74c3c;
+  --red-dark: #c0392b;
+}
+
+/* ===============================
+   GLOBAL
+=============================== */
+* {
+  box-sizing: border-box;
+}
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  font-family: Segoe UI, Roboto, Arial, Helvetica, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+
+/* ===============================
+   TOPBAR
+=============================== */
+.kv-topbar {
+  height: 54px;
+  background: var(--blue);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+.kv-brand {
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  margin-right: 12px;
+}
+.kv-brand span {
+  color: #d8ffe8;
+}
+.kv-topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.kv-nav {
+  display: flex;
+  gap: 8px;
+}
+.kv-nav-item {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 10px;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+  color: #eaf8ff;
+  background: transparent;
+  border: none;
+  text-decoration: none;
+}
+.kv-nav-item.active,
+.kv-nav-item:hover {
+  background: rgba(255, 255, 255, 0.18);
+  color: #fff;
+}
+.kv-topbar-right {
+  display: flex;
+  gap: 8px;
+}
+.kv-btn {
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+}
+.kv-btn-green {
+  background: var(--green);
+  color: #fff;
+}
+.kv-btn-green:hover {
+  filter: brightness(0.95);
+}
+
+/* ===============================
+   LAYOUT
+=============================== */
+.kv-shell {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 14px;
+  padding: 14px;
+}
+@media (max-width: 900px) {
+  .kv-shell {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ===============================
+   SIDEBAR
+=============================== */
+.kv-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.kv-panel {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.kv-panel-title {
+  font-weight: 600;
+  padding: 10px 12px;
+  background: #f0f6fb;
+  border-bottom: 1px solid var(--line);
+}
+.kv-input {
+  width: 100%;
+  padding: 10px 12px;
+  border: none;
+  outline: none;
+}
+.kv-checklist,
+.kv-radiolist,
+.kv-tree {
+  padding: 8px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.kv-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text);
+  font-size: 14px;
+}
+.kv-tree-item {
+  padding: 6px 8px;
+  border-radius: 6px;
+}
+.kv-tree-item:hover {
+  background: #f7fafc;
+}
+
+/* ===============================
+   MAIN
+=============================== */
+.kv-main {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.kv-main-head {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.kv-main-head h2 {
+  margin: 0;
+  font-size: 18px;
+}
+.kv-actions {
+  display: flex;
+  gap: 8px;
+}
+
+/* ===============================
+   TABLE
+=============================== */
+.kv-table-wrap,
+.kv-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.kv-table thead th {
+  text-align: left;
+  font-weight: 600;
+  font-size: 13px;
+  color: #3b4b5a;
+  background: #f3f7fb;
+  border-bottom: 1px solid var(--line);
+  padding: 10px;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+.kv-table tbody td {
+  padding: 10px;
+  border-bottom: 1px solid #eef2f6;
+  font-size: 14px;
+}
+.kv-table td button {
+  margin-right: 6px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  font-size: 12px;
+  color: #fff;
+  background-color: var(--red);
+}
+.kv-table td button:hover {
+  background-color: var(--red-dark);
+}
+.kv-empty {
+  text-align: center;
+  color: var(--muted);
+  padding: 16px;
+}
+
+/* ===============================
+   FORM
+=============================== */
+.kv-form {
+  background: #fff;
+  border-radius: 10px;
+  width: 500px;
+  max-width: 95%;
+  padding: 20px 25px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+  animation: fadeIn 0.25s ease-out;
+}
+.kv-form h3 {
+  margin-bottom: 15px;
+  font-size: 20px;
+  font-weight: bold;
+  text-align: center;
+  color: #333;
+}
+.kv-form-row {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 15px;
+}
+.kv-form-row label {
+  font-weight: 500;
+  margin-bottom: 5px;
+  color: #444;
+}
+.kv-form-row input,
+.kv-form-row select {
+  padding: 8px 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 14px;
+  transition: border-color 0.2s;
+}
+.kv-form-row input:focus,
+.kv-form-row select:focus {
+  outline: none;
+  border-color: var(--green);
+}
+.kv-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+.kv-form-actions button {
+  padding: 8px 16px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background 0.2s;
+}
+.kv-form-actions button[type="submit"] {
+  background: var(--green);
+  color: #fff;
+}
+.kv-form-actions button[type="submit"]:hover {
+  background: #45a049;
+}
+.kv-form-actions button[type="button"] {
+  background: #ccc;
+  color: #333;
+}
+.kv-form-actions button[type="button"]:hover {
+  background: #bbb;
+}
+
+/* ===============================
+   ERROR TEXT
+=============================== */
+.kv-error {
+  color: red;
+  font-size: 13px;
+  margin-top: 4px;
+}
+
+/* ===============================
+   MODAL
+=============================== */
+.kv-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+}
+
+/* ===============================
+   ANIMATION
+=============================== */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+/* Container phân trang */
+.kv-pagination {
+  display: flex;
+  justify-content: center;
+  margin: 15px 0;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+/* Nút phân trang chung */
+.kv-pagination button {
+  padding: 5px 10px;
+  border: 1px solid #ccc;
+  background-color: #fff;
+  color: #333;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+}
+
+/* Nút hover */
+.kv-pagination button:hover:not(:disabled) {
+  background-color: #f0f0f0;
+}
+
+/* Nút trang hiện tại */
+.kv-pagination button.active {
+  background-color: #4caf50;
+  color: #fff;
+  border-color: #4caf50;
+}
+
+/* Nút bị disable */
+.kv-pagination button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
